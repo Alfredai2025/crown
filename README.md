@@ -11,10 +11,10 @@ Crown is the engine of the measurement campaign published as:
 
 **Headline numbers** (yahoo-minilm-384-normalized, 677,305 × 384, single core,
 recall@100 under the standard re-rank configuration): **0.9160** at ef160 and
-**0.9689** at ef256 — reproduced bit-exactly by an independent harness (VIBE's
+**0.9689** at ef256 (pool recall 0.9920 at ef512) — reproduced bit-exactly by an independent harness (VIBE's
 own pipeline) from this repository's build recipe. The campaign's central
-observation: the 2-bit estimator *finds* 0.99 of the true neighbors (pool
-recall) but *ranks* only ~0.81 into the top-100; exact re-ranking of the pool
+observation: the 2-bit estimator *finds* up to 0.9920 of the true neighbors (pool
+recall at ef512) but *ranks* only ~0.81 into the top-100; exact re-ranking of the pool
 recovers finding as ranking, exactly (proof in the errata).
 
 ## Build
@@ -29,14 +29,16 @@ Two binaries: `crown` (the query engine) and `pq_vamana` (the graph builder).
 
 1. Download the dataset (VIBE: https://github.com/vector-index-bench/vibe) —
    file `yahoo-minilm-384-normalized.hdf5`; extract `train` to raw f32
-   (`train.f32`, 677305 × 384 float32).
+   (`train.f32`, 677305 × 384 float32):
+   `python3 -c "import h5py; h5py.File('yahoo-minilm-384-normalized.hdf5','r')['train'][:].astype('float32').tofile('train.f32')"`
+   (needs `numpy` + `h5py`; `mkdir -p <out_dir>` before step 2).
 2. Prepare codes + metadata:
 
 ```
 python3 python/fit_prep.py train.f32 <out_dir> 677305 384
 ```
 
-3. Build the graph (the champion recipe — env is the recipe):
+3. Build the graph (the reference recipe — env is the recipe):
 
 ```
 YP_PRUNE_MODE=f32 YP_L=400 YP_ALPHA_MILLI=1050 YP_NBUILD=677305 YP_GF_NNDK=0 \
@@ -54,7 +56,9 @@ across aarch64 and x86-64 (verified on Apple M3 and Intel Xeon-class VMs).
 codes (`codes2bit.u8`, `dec_norm2.f32`, `est_meta.json`, `rot_P.f32`) and the
 payload (the train file). Modes: `query` (batched id emission; `QUERY_IN` =
 raw f32 queries, `K_OUT`, `EF`, `RERANK=1`) and `serve` (persistent
-stdin/stdout server for harness integration).
+stdin/stdout server for harness integration). For `RERANK=1`, the data
+directory must also contain `payload_677k.f32` — a copy of (or symlink to)
+`train.f32`.
 
 ## License
 

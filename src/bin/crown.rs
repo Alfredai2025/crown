@@ -743,7 +743,7 @@ fn main() {
         }
         "dup" => {
             // L2-DUP: gate (bit-identity vs v3_ref64) then paired warm timing + cold runs.
-            // PREREG: ~/yp_ann/PREREG_L2_DUP_20261115.md. Kernel tables on both arms.
+            // Pre-registered duplication cell (campaign record). Kernel tables on both arms.
             let blob = load_blob();
             // ---- GATE: blob+kernel vs gather+kernel per-query IDENTITY (same key mode;
             // v3_ref64 is the f64-oracle arm - cross-mode per-query equality does not hold
