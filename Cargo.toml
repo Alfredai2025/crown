@@ -1,0 +1,22 @@
+[package]
+name = "crown"
+version = "1.0.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+description = "Crown: a single-core 2-bit graph-ANN walker with exact re-rank (Yellow Phoenix family)"
+
+[lib]
+name = "crown_lib"
+path = "src/lib.rs"
+
+[[bin]]
+name = "crown"
+path = "src/bin/crown.rs"
+
+[[bin]]
+name = "pq_vamana"
+path = "src/bin/pq_vamana.rs"
+
+[dependencies]
+memmap2 = "0.9"
+rand = "0.9"
