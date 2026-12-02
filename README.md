@@ -17,6 +17,15 @@ observation: the 2-bit estimator *finds* up to 0.9920 of the true neighbors (poo
 recall at ef512) but *ranks* only ~0.81 into the top-100; exact re-ranking of the pool
 recovers finding as ranking, exactly (proof in the errata).
 
+## Prior art & lineage
+
+Crown is an original implementation of a published research lineage:
+construction follows the **NSG (2018) → Vamana/DiskANN (2019)** line, the
+estimator walk implements the published **RaBitQ (2024)** method, and the
+optional code-colocation layout implements the openly published
+**NGT-QG / DiskANN-line** technique family. No third-party code is
+included. See [PRIOR_ART.md](PRIOR_ART.md) for full citations.
+
 ## Build
 
 ```
