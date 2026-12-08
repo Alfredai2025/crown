@@ -26,7 +26,7 @@ SRC_ROOT="${SRC_ROOT:-/src}"
 DEST="${DEST:-/opt/crown}"
 
 YP_ENGINE_REPO="${YP_ENGINE_REPO:-https://github.com/Alfredai2025/yellow_phoenix.git}"
-YP_ENGINE_REF="${YP_ENGINE_REF:-f162255}"   # TODO at release: pin the FULL hash of the pushed release commit (two-commit dance: push, then a commit setting this to its own parent hash + push)
+YP_ENGINE_REF="${YP_ENGINE_REF:-79b19a12aa91faffeec64f13d2e95d0837be9a61}"   # pinned: public release commit of Alfredai2025/yellow_phoenix (full hash)
 
 SOURCE_MODE="${SOURCE_MODE:-git}"
 YP_ENGINE_SRC="${YP_ENGINE_SRC:-/src/yellow_phoenix_host}"
