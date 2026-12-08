@@ -71,8 +71,8 @@ directory must also contain `payload_677k.f32` — a copy of (or symlink to)
 
 ## License
 
-AGPL-3.0-or-later (see LICENSE). Commercial dual licensing available —
-contact the author.
+Apache License 2.0 (see LICENSE). The Apache License does not grant any
+rights to the Yellow Phoenix trademark.
 
 © 2026 Marc John Sawyer · ORCID 0009-0005-5257-756X · Yellow Phoenix™ is a
 trademark of the author.

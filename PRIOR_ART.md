@@ -1,6 +1,6 @@
 # Prior Art & Lineage
 
-Crown is an original, from-scratch implementation (AGPL-3.0-or-later,
+Crown is an original, from-scratch implementation (Apache-2.0,
 Copyright © 2026 Marc John Sawyer). No third-party code is included.
 It stands, openly and by design, on a published research lineage:
 
